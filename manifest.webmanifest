@@ -1,0 +1,48 @@
+{
+  "name": "Computer Adventure — เกมเรียนรู้คอมพิวเตอร์",
+  "short_name": "Computer Adv.",
+  "description": "เกมผจญภัยเรียนรู้คอมพิวเตอร์ 20 ด่าน 200 คำถาม มินิเกม และใบประกาศนียบัตร สำหรับนักเรียนไทย",
+  "lang": "th",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape-primary",
+  "background_color": "#060a14",
+  "theme_color": "#060a14",
+  "categories": ["education", "games"],
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "เริ่มผจญภัย",
+      "short_name": "เล่นต่อ",
+      "url": "./index.html?action=continue",
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "มินิเกม",
+      "short_name": "มินิเกม",
+      "url": "./index.html?action=minigames",
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

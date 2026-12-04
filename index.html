@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="dark" data-accent="aurora">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Computer Adventure — เกมเรียนรู้คอมพิวเตอร์</title>
+  <meta name="description" content="เกมเรียนรู้วิชาคอมพิวเตอร์ 20 ด่าน 200 คำถาม พร้อมมินิเกมและใบประกาศ สำหรับนักเรียนไทย">
+  <meta name="theme-color" content="#070b16">
+  <meta name="color-scheme" content="dark light">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Computer Adventure">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <link rel="preload" href="assets/fonts/noto-sans-thai-thai.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/noto-sans-thai-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหาหลัก</a>
+
+  <!-- พื้นหลังออโรรา: ตกแต่งเท่านั้น -->
+  <div class="aurora" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+    <span class="grain"></span>
+  </div>
+
+  <!-- ===================== ไอคอน SVG (sprite) ===================== -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></symbol>
+      <symbol id="i-map" viewBox="0 0 24 24"><path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></symbol>
+      <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 5H4v2a4 4 0 0 0 4 4M16 5h4v2a4 4 0 0 1-4 4M12 13v4M8 21h8M10 17h4"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.4A4.1 4.1 0 0 1 12 7a4.1 4.1 0 0 1 7 3.6c0 5-7 9.4-7 9.4z"/></symbol>
+      <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M9.5 9.5h3.2a1.8 1.8 0 0 1 0 3.6H9.8a1.8 1.8 0 0 0 0 3.6h3.4"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+      <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 14.5a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.2a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.2a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.4 1z"/></symbol>
+      <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 5 6.5 9H3v6h3.5L11 19zM15 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12"/></symbol>
+      <symbol id="i-volume-off" viewBox="0 0 24 24"><path d="M11 5 6.5 9H3v6h3.5L11 19zM16 9l5 6M21 9l-5 6"/></symbol>
+      <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
+      <symbol id="i-expand" viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"/></symbol>
+      <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.5 9.3a2.6 2.6 0 1 1 3.4 2.5c-.6.2-.9.8-.9 1.4v.3M12 17h.01"/></symbol>
+      <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.6M8.2 13.2l7.6 4.6"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 21h16"/></symbol>
+      <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2M6 14h12v7H6z"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4l2-2M20 20v-5h-5"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="10.5" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14.5v2"/></symbol>
+      <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></symbol>
+      <symbol id="i-gamepad" viewBox="0 0 24 24"><path d="M7 7h10a5 5 0 0 1 4.6 7l-1.2 2.6a2.5 2.5 0 0 1-4.3.6L14.5 15h-5l-1.6 2.2a2.5 2.5 0 0 1-4.3-.6L2.4 14A5 5 0 0 1 7 7z"/><path d="M8 10v4M6 12h4M16 11h.01M18 13h.01"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0M16 5.2a3.2 3.2 0 0 1 0 5.6M17.5 14.3A6 6 0 0 1 21 20"/></symbol>
+      <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></symbol>
+      <symbol id="i-disk" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+      <symbol id="i-gpu" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="11" rx="2"/><circle cx="8.5" cy="11.5" r="2.5"/><circle cx="15.5" cy="11.5" r="2.5"/><path d="M6 17v3M18 17v3M6 6V3M18 6V3"/></symbol>
+      <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+      <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M9 10h.01M12 10h.01M15 10h.01M18 10h.01M6 13h.01M18 13h.01M9 13h6M8 16h8"/></symbol>
+      <symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2M6 14h12v7H6z"/></symbol>
+      <symbol id="i-network" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1.5"/><rect x="2.5" y="16" width="6" height="5" rx="1.5"/><rect x="15.5" y="16" width="6" height="5" rx="1.5"/><path d="M12 8v4M5.5 16v-2h13v2"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.6 3.8 9S14.5 18.5 12 21c-2.5-2.5-3.8-5.6-3.8-9S9.5 5.5 12 3z"/></symbol>
+      <symbol id="i-ai" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9.5 15.5h5M2 11v4M22 11v4"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 20 6v6c0 4.5-3.4 7.8-8 9-4.6-1.2-8-4.5-8-9V6z"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></symbol>
+      <symbol id="i-window" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></symbol>
+      <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
+      <symbol id="i-suite" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></symbol>
+      <symbol id="i-cat" viewBox="0 0 24 24"><path d="M5 9 3.5 3.5 8 6a9 9 0 0 1 8 0l4.5-2.5L19 9a9 9 0 0 1-1 8.5 9 9 0 0 1-12 0A9 9 0 0 1 5 9z"/><path d="M9 11h.01M15 11h.01M10 15c1.3 1 2.7 1 4 0"/></symbol>
+      <symbol id="i-python" viewBox="0 0 24 24"><path d="M12 3c-4 0-4 2-4 3v3h8v2H7c-2 0-4 1-4 5s2 5 4 5h2v-3c0-2 1-3 3-3h4c2 0 3-1 3-3V6c0-2-1-3-3-3z"/><path d="M9.5 6h.01M14.5 18h.01"/></symbol>
+      <symbol id="i-html" viewBox="0 0 24 24"><path d="M4 4h16l-1.5 15.5L12 21l-6.5-1.5z"/><path d="M8 8h8l-.5 4H9l.4 3.5L12 16l2.6-.5"/></symbol>
+      <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0 0 18c1.7 0 2.5-1 2-2.3-.5-1.4.4-2.7 2-2.7h2a3 3 0 0 0 3-3A9 9 0 0 0 12 3z"/><circle cx="8" cy="10" r="1.2"/><circle cx="12" cy="7.5" r="1.2"/><circle cx="16" cy="10" r="1.2"/></symbol>
+      <symbol id="i-bug" viewBox="0 0 24 24"><rect x="7" y="8" width="10" height="12" rx="5"/><path d="M9 8V6a3 3 0 0 1 6 0v2M3 12h4M17 12h4M4 17l3-2M20 17l-3-2M4 7l3 2M20 7l-3 2M12 9v10"/></symbol>
+    </defs>
+  </svg>
+
+  <div id="app">
+
+    <!-- ===================== หน้าแรก ===================== -->
+    <section class="screen screen-home" data-screen="home" id="main-content">
+      <header class="topbar-home">
+        <a class="brand" href="#" data-action="go-home" aria-label="Computer Adventure หน้าแรก">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><rect x="3" y="6" width="26" height="17" rx="4"/><path d="M11 27h10M16 23v4"/><circle cx="10.5" cy="14.5" r="1.6" class="dot"/><circle cx="21.5" cy="14.5" r="1.6" class="dot"/></svg>
+          </span>
+          <span class="brand-text"><b>Computer</b> Adventure</span>
+        </a>
+        <div class="top-actions">
+          <button class="icon-btn" type="button" data-action="toggle-theme" aria-label="สลับโหมดสว่าง/มืด" title="สลับโหมดสว่าง/มืด">
+            <svg class="ico" data-icon-light><use href="#i-sun"/></svg>
+            <svg class="ico" data-icon-dark><use href="#i-moon"/></svg>
+          </button>
+          <button class="icon-btn" type="button" data-action="open-settings" aria-label="ตั้งค่า" title="ตั้งค่า">
+            <svg class="ico"><use href="#i-settings"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="home-main">
+        <div class="hero">
+          <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> 20 ด่าน · 200 คำถาม · 7 แบดจ์</p>
+          <h1>Computer<br><span class="grad">Adventure</span></h1>
+          <p class="lead">ออกเดินทางในโลกของคอมพิวเตอร์ เก็บกล่องคำถาม พิชิตด่านทั้ง 20 แล้วรับใบประกาศเป็นรางวัลของคุณ</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-lg" type="button" data-action="continue">
+              <svg class="ico"><use href="#i-play"/></svg>
+              <span data-label="continue">เริ่มผจญภัย</span>
+            </button>
+            <button class="btn btn-ghost btn-lg" type="button" data-action="open-levels">
+              <svg class="ico"><use href="#i-map"/></svg> แผนที่ด่าน
+            </button>
+          </div>
+          <dl class="hero-stats" id="home-stats">
+            <div><dt>ด่านที่ผ่าน</dt><dd><b data-stat="levels">0</b><span>/20</span></dd></div>
+            <div><dt>คะแนนรวม</dt><dd><b data-stat="score">0</b></dd></div>
+            <div><dt>เหรียญ</dt><dd><b data-stat="coins">0</b></dd></div>
+            <div><dt>แบดจ์</dt><dd><b data-stat="badges">0</b><span>/7</span></dd></div>
+          </dl>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <canvas id="hero-canvas" width="560" height="440"></canvas>
+          <div class="float-chip chip-1"><svg class="ico"><use href="#i-sparkles"/></svg> เก็บกล่องคำถาม</div>
+          <div class="float-chip chip-2"><svg class="ico"><use href="#i-trophy"/></svg> ปลดล็อกใบประกาศ</div>
+        </div>
+      </main>
+
+      <nav class="home-tiles" aria-label="เมนูหลัก">
+        <button class="tile" type="button" data-action="open-minigames">
+          <span class="tile-ico tint-cyan"><svg class="ico"><use href="#i-gamepad"/></svg></span>
+          <span class="tile-text"><b>มินิเกม</b><small>4 เกมฝึกทักษะ</small></span>
+          <svg class="ico tile-arrow"><use href="#i-chevron"/></svg>
+        </button>
+        <button class="tile" type="button" data-action="open-badges">
+          <span class="tile-ico tint-amber"><svg class="ico"><use href="#i-trophy"/></svg></span>
+          <span class="tile-text"><b>แบดจ์ของฉัน</b><small>สะสมให้ครบ 7 รางวัล</small></span>
+          <svg class="ico tile-arrow"><use href="#i-chevron"/></svg>
+        </button>
+        <button class="tile" type="button" data-action="open-help">
+          <span class="tile-ico tint-violet"><svg class="ico"><use href="#i-book"/></svg></span>
+          <span class="tile-text"><b>วิธีเล่น</b><small>ปุ่มควบคุมและกติกา</small></span>
+          <svg class="ico tile-arrow"><use href="#i-chevron"/></svg>
+        </button>
+        <button class="tile" type="button" data-action="open-certificate">
+          <span class="tile-ico tint-amber"><svg class="ico"><use href="#i-trophy"/></svg></span>
+          <span class="tile-text"><b>ใบประกาศ</b><small>รางวัลเมื่อผ่านครบ 20 ด่าน</small></span>
+          <svg class="ico tile-arrow"><use href="#i-chevron"/></svg>
+        </button>
+        <button class="tile" type="button" data-action="open-settings">
+          <span class="tile-ico tint-rose"><svg class="ico"><use href="#i-settings"/></svg></span>
+          <span class="tile-text"><b>ตั้งค่า</b><small>ธีม เสียง ความยาก</small></span>
+          <svg class="ico tile-arrow"><use href="#i-chevron"/></svg>
+        </button>
+      </nav>
+
+      <footer class="home-foot">
+        <p>สร้างเพื่อการเรียนรู้วิชาคอมพิวเตอร์ · ใช้งานได้บนมือถือ แท็บเล็ต และ Chromebook</p>
+        <p class="foot-meta"><span>เวอร์ชัน 1.0</span><span aria-hidden="true">·</span><span>ไม่ต้องใช้อินเทอร์เน็ตหลังโหลดครั้งแรก</span></p>
+      </footer>
+    </section>
+
+    <!-- ===================== แผนที่ด่าน ===================== -->
+    <section class="screen screen-page" data-screen="levels" hidden>
+      <header class="page-head">
+        <button class="icon-btn" type="button" data-action="go-home" aria-label="กลับหน้าแรก"><svg class="ico"><use href="#i-arrow-left"/></svg></button>
+        <div class="page-title">
+          <p class="eyebrow">20 ด่าน</p>
+          <h2>แผนที่การผจญภัย</h2>
+        </div>
+        <div class="page-head-side">
+          <span class="pill"><svg class="ico"><use href="#i-coin"/></svg> <b data-stat="coins">0</b></span>
+        </div>
+      </header>
+      <p class="page-sub">ผ่านด่านก่อนหน้าเพื่อปลดล็อกด่านถัดไป ทุกครั้งที่เล่น คำถามและตัวเลือกจะถูกสลับใหม่</p>
+      <div class="level-grid" id="level-grid"></div>
+      <div class="page-foot">
+        <button class="btn btn-soft" type="button" data-action="open-minigames"><svg class="ico"><use href="#i-gamepad"/></svg> เล่นมินิเกมเก็บเหรียญ</button>
+      </div>
+    </section>
+
+    <!-- ===================== หน้าเล่นเกม ===================== -->
+    <section class="screen screen-play" data-screen="play" hidden>
+      <div class="hud">
+        <div class="hud-group">
+          <button class="icon-btn hud-btn" type="button" data-action="pause" aria-label="หยุดพัก"><svg class="ico"><use href="#i-pause"/></svg></button>
+          <div class="hud-level">
+            <span class="hud-kicker">ด่าน <b id="hud-level">1</b></span>
+            <strong id="hud-level-name">ห้องแล็บแรก</strong>
+          </div>
+        </div>
+
+        <div class="hud-stats">
+          <div class="hud-stat"><span>คะแนน</span><b id="hud-score">0</b></div>
+          <div class="hud-stat"><span>เหรียญ</span><b id="hud-coins">0</b></div>
+          <div class="hud-stat"><span>คอมโบ</span><b id="hud-combo">×1</b></div>
+          <div class="hud-stat hud-acc"><span>แม่นยำ</span><b id="hud-acc">100%</b></div>
+        </div>
+
+        <div class="hud-group hud-right">
+          <div class="lives" id="hud-lives" aria-label="พลังชีวิต 3 ดวง"></div>
+          <div class="timer" id="hud-timer" role="timer" aria-label="เวลาคงเหลือ">
+            <svg viewBox="0 0 44 44" aria-hidden="true">
+              <circle class="timer-bg" cx="22" cy="22" r="18"/>
+              <circle class="timer-fg" id="timer-ring" cx="22" cy="22" r="18"/>
+            </svg>
+            <b id="hud-time">60</b>
+          </div>
+        </div>
+      </div>
+
+      <div class="quest-strip" id="quest-strip" aria-label="ความคืบหน้าของด่าน"></div>
+
+      <div class="stage" id="stage">
+        <canvas id="game-canvas" aria-label="พื้นที่เล่นเกม ใช้ปุ่มลูกศรหรือ WASD เพื่อเดิน"></canvas>
+
+        <div class="interact" id="interact" hidden>
+          <span class="key">E</span>
+          <span>เปิดกล่องคำถาม</span>
+        </div>
+
+        <div class="joystick" id="joystick" hidden aria-hidden="true">
+          <div class="stick" id="stick"></div>
+        </div>
+        <button class="action-btn" id="action-btn" type="button" hidden aria-label="เปิดกล่องคำถาม">
+          <svg class="ico"><use href="#i-help"/></svg>
+          <span>เปิด</span>
+        </button>
+
+        <div class="stage-hint" id="stage-hint">
+          <span class="hint-desktop">เดินด้วย <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> หรือปุ่มลูกศร · กด <kbd>E</kbd> เพื่อเปิดกล่อง</span>
+          <span class="hint-touch">ลากจอยสติ๊กเพื่อเดิน · แตะปุ่ม “เปิด” เมื่ออยู่ใกล้กล่อง</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== สรุปด่าน ===================== -->
+    <section class="screen screen-page" data-screen="result" hidden>
+      <div class="result-wrap">
+        <div class="result-card glass" id="result-card">
+          <div class="result-burst" aria-hidden="true"></div>
+          <div class="grade" id="result-grade">
+            <span class="grade-letter">A+</span>
+            <span class="grade-label">ยอดเยี่ยม</span>
+          </div>
+          <p class="eyebrow" id="result-eyebrow">ผ่านด่านที่ 1</p>
+          <h2 id="result-title">ยินดีด้วย!</h2>
+          <p class="result-sub" id="result-sub"></p>
+          <div class="stars" id="result-stars" aria-label="ดาวที่ได้รับ"></div>
+
+          <dl class="result-stats" id="result-stats"></dl>
+
+          <div class="badge-pop" id="result-badges" hidden></div>
+
+          <div class="result-actions" id="result-actions"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== แบดจ์ ===================== -->
+    <section class="screen screen-page" data-screen="badges" hidden>
+      <header class="page-head">
+        <button class="icon-btn" type="button" data-action="go-home" aria-label="กลับหน้าแรก"><svg class="ico"><use href="#i-arrow-left"/></svg></button>
+        <div class="page-title"><p class="eyebrow">สะสมรางวัล</p><h2>แบดจ์ของฉัน</h2></div>
+        <div class="page-head-side"><span class="pill" id="badge-count">0 / 7</span></div>
+      </header>
+      <p class="page-sub">แบดจ์จะปลดล็อกเมื่อคุณทำภารกิจสำเร็จ ความคืบหน้าถูกบันทึกไว้ในเครื่องนี้อัตโนมัติ</p>
+      <div class="badge-grid" id="badge-grid"></div>
+    </section>
+
+    <!-- ===================== มินิเกม ===================== -->
+    <section class="screen screen-page" data-screen="minigames" hidden>
+      <header class="page-head">
+        <button class="icon-btn" type="button" data-action="go-home" aria-label="กลับหน้าแรก"><svg class="ico"><use href="#i-arrow-left"/></svg></button>
+        <div class="page-title"><p class="eyebrow">ฝึกทักษะเพิ่ม</p><h2>มินิเกม</h2></div>
+        <div class="page-head-side"><span class="pill"><svg class="ico"><use href="#i-coin"/></svg> <b data-stat="coins">0</b></span></div>
+      </header>
+      <p class="page-sub">เล่นสั้นๆ ไม่ถึง 2 นาที ทุกเกมได้เหรียญไปใช้ช่วยในด่านจริง</p>
+      <div class="mg-grid" id="mg-grid"></div>
+    </section>
+
+    <!-- ===================== หน้าต่างมินิเกม ===================== -->
+    <section class="screen screen-page screen-minigame" data-screen="minigame" hidden>
+      <header class="page-head">
+        <button class="icon-btn" type="button" data-action="close-minigame" aria-label="ออกจากมินิเกม"><svg class="ico"><use href="#i-arrow-left"/></svg></button>
+        <div class="page-title"><p class="eyebrow">มินิเกม</p><h2 id="mg-title">มินิเกม</h2></div>
+        <div class="page-head-side"><span class="pill"><svg class="ico"><use href="#i-coin"/></svg> <b data-stat="coins">0</b></span></div>
+      </header>
+      <div class="mg-stage" id="mg-stage"></div>
+    </section>
+
+    <!-- ===================== ใบประกาศ ===================== -->
+    <section class="screen screen-page" data-screen="certificate" hidden>
+      <header class="page-head">
+        <button class="icon-btn" type="button" data-action="go-home" aria-label="กลับหน้าแรก"><svg class="ico"><use href="#i-arrow-left"/></svg></button>
+        <div class="page-title"><p class="eyebrow">รางวัลสูงสุด</p><h2>ใบประกาศนียบัตร</h2></div>
+        <div class="page-head-side"><span class="pill" id="cert-state">ยังไม่ปลดล็อก</span></div>
+      </header>
+
+      <div class="cert-layout">
+        <div class="cert-preview">
+          <canvas id="cert-canvas" width="1600" height="1130" aria-label="ตัวอย่างใบประกาศนียบัตร"></canvas>
+        </div>
+        <aside class="cert-panel glass">
+          <h3>ออกใบประกาศ</h3>
+          <p class="muted" id="cert-desc">ผ่านครบทั้ง 20 ด่านเพื่อปลดล็อกใบประกาศ</p>
+          <label class="field">
+            <span>ชื่อผู้เรียน</span>
+            <input id="cert-name" type="text" maxlength="48" placeholder="เช่น เด็กชายสมชาย ใจดี" autocomplete="name">
+          </label>
+          <div class="cert-actions">
+            <button class="btn btn-primary" type="button" data-action="cert-download" id="cert-download"><svg class="ico"><use href="#i-download"/></svg> ดาวน์โหลด PNG</button>
+            <button class="btn btn-soft" type="button" data-action="cert-print"><svg class="ico"><use href="#i-print"/></svg> พิมพ์ / บันทึก PDF</button>
+            <button class="btn btn-ghost" type="button" data-action="cert-share"><svg class="ico"><use href="#i-share"/></svg> แชร์ผลคะแนน</button>
+          </div>
+          <p class="hint">ถ้าดาวน์โหลดไม่ทำงานบน Google Sites ให้ใช้ปุ่มพิมพ์แล้วเลือก “บันทึกเป็น PDF”</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================== วิธีเล่น ===================== -->
+    <section class="screen screen-page" data-screen="help" hidden>
+      <header class="page-head">
+        <button class="icon-btn" type="button" data-action="go-home" aria-label="กลับหน้าแรก"><svg class="ico"><use href="#i-arrow-left"/></svg></button>
+        <div class="page-title"><p class="eyebrow">คู่มือ</p><h2>วิธีเล่น</h2></div>
+      </header>
+
+      <div class="help-grid">
+        <article class="help-card glass">
+          <h3><svg class="ico"><use href="#i-gamepad"/></svg> ควบคุมตัวละคร</h3>
+          <ul class="help-list">
+            <li><span>คอมพิวเตอร์</span> เดินด้วย <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> หรือปุ่มลูกศร</li>
+            <li><span>เปิดกล่อง</span> กด <kbd>E</kbd> หรือ <kbd>Enter</kbd> เมื่ออยู่ใกล้กล่องคำถาม</li>
+            <li><span>หยุดพัก</span> กด <kbd>Esc</kbd> เพื่อหยุดเวลาและเปิดเมนู</li>
+            <li><span>มือถือ</span> ลากจอยสติ๊กซ้ายล่าง แล้วแตะปุ่ม “เปิด”</li>
+          </ul>
+        </article>
+
+        <article class="help-card glass">
+          <h3><svg class="ico"><use href="#i-target"/></svg> กติกาการให้คะแนน</h3>
+          <ul class="help-list">
+            <li><span>ตอบถูก</span> +10 คะแนน และได้คอมโบเพิ่มโบนัส</li>
+            <li><span>ตอบผิด</span> เสียพลังชีวิต 1 ดวง และคอมโบรีเซ็ต</li>
+            <li><span>เวลา</span> ตอบถูกเพิ่มเวลา 4–6 วินาทีตามระดับความยาก</li>
+            <li><span>เหรียญ</span> ใช้ตัดตัวเลือกหรือเพิ่มเวลาในข้อที่ยาก</li>
+          </ul>
+        </article>
+
+        <article class="help-card glass">
+          <h3><svg class="ico"><use href="#i-star"/></svg> ดาวและเกรด</h3>
+          <ul class="help-list">
+            <li><span>3 ดาว</span> ตอบถูกทุกข้อในด่าน</li>
+            <li><span>2 ดาว</span> ตอบผิดไม่เกิน 1 ข้อ</li>
+            <li><span>1 ดาว</span> ผ่านด่านได้โดยเหลือพลังชีวิต</li>
+            <li><span>เกรด</span> A+ เมื่อแม่นยำ 100% แล้วลดหลั่นตามความแม่นยำ</li>
+          </ul>
+        </article>
+
+        <article class="help-card glass">
+          <h3><svg class="ico"><use href="#i-sparkles"/></svg> เคล็ดลับ</h3>
+          <ul class="help-list">
+            <li><span>อ่านคำอธิบาย</span> หลังตอบทุกครั้ง เพราะคำอธิบายช่วยให้เข้าใจและจำได้แม่นขึ้น</li>
+            <li><span>เล่นซ้ำ</span> เพื่อเก็บ 3 ดาวและคะแนนที่ดีที่สุด</li>
+            <li><span>มินิเกม</span> ช่วยเก็บเหรียญไว้ใช้ตอนเจอข้อที่ยาก</li>
+            <li><span>ไม่ต้องรีบ</span> ใช้โหมดฝึกฝนเมื่อเพิ่งเริ่มเรียน</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="help-note glass">
+        <svg class="ico"><use href="#i-shield"/></svg>
+        <p><b>ความเป็นส่วนตัว:</b> คะแนนและความคืบหน้าเก็บไว้ในเบราว์เซอร์ของเครื่องนี้เท่านั้น ไม่มีการส่งข้อมูลออกไปที่ใด</p>
+      </div>
+    </section>
+
+    <!-- ===================== ตั้งค่า ===================== -->
+    <section class="screen screen-page" data-screen="settings" hidden>
+      <header class="page-head">
+        <button class="icon-btn" type="button" data-action="go-home" aria-label="กลับหน้าแรก"><svg class="ico"><use href="#i-arrow-left"/></svg></button>
+        <div class="page-title"><p class="eyebrow">ปรับให้เข้ากับคุณ</p><h2>ตั้งค่า</h2></div>
+      </header>
+
+      <div class="settings-grid">
+        <section class="set-card glass">
+          <h3>หน้าตา</h3>
+          <div class="set-row">
+            <div class="set-label"><b>โหมดสี</b><small>สว่างหรือมืดตามความถนัด</small></div>
+            <div class="segmented" role="radiogroup" aria-label="โหมดสี" data-setting="theme">
+              <button type="button" role="radio" data-value="system">ตามระบบ</button>
+              <button type="button" role="radio" data-value="light">สว่าง</button>
+              <button type="button" role="radio" data-value="dark">มืด</button>
+            </div>
+          </div>
+          <div class="set-row">
+            <div class="set-label"><b>ชุดสี</b><small>สีหลักของปุ่มและฉาก</small></div>
+            <div class="swatches" role="radiogroup" aria-label="ชุดสี" data-setting="accent">
+              <button type="button" role="radio" data-value="aurora" class="sw sw-aurora" aria-label="ออโรรา"></button>
+              <button type="button" role="radio" data-value="sakura" class="sw sw-sakura" aria-label="ซากุระ"></button>
+              <button type="button" role="radio" data-value="mint" class="sw sw-mint" aria-label="มิ้นต์"></button>
+            </div>
+          </div>
+          <div class="set-row">
+            <div class="set-label"><b>ลดการเคลื่อนไหว</b><small>ลดแอนิเมชันและอนุภาค</small></div>
+            <label class="switch"><input type="checkbox" data-setting="reducedMotion"><span></span></label>
+          </div>
+        </section>
+
+        <section class="set-card glass">
+          <h3>เสียง</h3>
+          <div class="set-row">
+            <div class="set-label"><b>เสียงเอฟเฟกต์</b><small>ตอบถูก ตอบผิด และการคลิก</small></div>
+            <label class="switch"><input type="checkbox" data-setting="sfx"><span></span></label>
+          </div>
+          <div class="set-row">
+            <div class="set-label"><b>เพลงประกอบ</b><small>เพลงบรรเลงเบาๆ ระหว่างเล่น</small></div>
+            <label class="switch"><input type="checkbox" data-setting="music"><span></span></label>
+          </div>
+        </section>
+
+        <section class="set-card glass">
+          <h3>การเล่น</h3>
+          <div class="set-row">
+            <div class="set-label"><b>ระดับความยาก</b><small>เวลาและพลังชีวิตของแต่ละด่าน</small></div>
+            <div class="segmented" role="radiogroup" aria-label="ระดับความยาก" data-setting="difficulty">
+              <button type="button" role="radio" data-value="easy">ฝึกฝน</button>
+              <button type="button" role="radio" data-value="normal">มาตรฐาน</button>
+              <button type="button" role="radio" data-value="hard">ท้าทาย</button>
+            </div>
+          </div>
+          <div class="set-row">
+            <div class="set-label"><b>เต็มหน้าจอ</b><small>ซ่อนแถบเบราว์เซอร์เพื่อสมาธิ</small></div>
+            <button class="btn btn-soft btn-sm" type="button" data-action="fullscreen"><svg class="ico"><use href="#i-expand"/></svg> เปิดเต็มหน้าจอ</button>
+          </div>
+          <div class="set-row">
+            <div class="set-label"><b>ชื่อผู้เรียน</b><small>ใช้แสดงบนใบประกาศ</small></div>
+            <input class="text-input" id="student-name" type="text" maxlength="48" placeholder="ชื่อ-นามสกุล" autocomplete="name">
+          </div>
+        </section>
+
+        <section class="set-card glass">
+          <h3>ข้อมูล</h3>
+          <p class="muted small">ความคืบหน้าถูกเก็บไว้ในเบราว์เซอร์เครื่องนี้ การล้างข้อมูลเบราว์เซอร์จะลบคะแนนทั้งหมด</p>
+          <div class="set-actions">
+            <button class="btn btn-soft" type="button" data-action="export-data"><svg class="ico"><use href="#i-download"/></svg> ส่งออกคะแนน</button>
+            <button class="btn btn-danger-ghost" type="button" data-action="reset-progress"><svg class="ico"><use href="#i-refresh"/></svg> รีเซ็ตความคืบหน้า</button>
+          </div>
+        </section>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===================== Quiz ===================== -->
+  <div class="modal" id="quiz-modal" hidden>
+    <div class="modal-backdrop"></div>
+    <div class="modal-card quiz-card" role="dialog" aria-modal="true" aria-labelledby="quiz-question" aria-describedby="quiz-topic">
+      <header class="quiz-head">
+        <span class="chip" id="quiz-topic">อุปกรณ์คอมพิวเตอร์</span>
+        <span class="quiz-index" id="quiz-index">ข้อ 1 จาก 4</span>
+        <span class="quiz-score" id="quiz-score">+10</span>
+      </header>
+      <h2 class="quiz-question" id="quiz-question"></h2>
+      <div class="quiz-options" id="quiz-options"></div>
+      <div class="quiz-helpers" id="quiz-helpers">
+        <button class="helper" type="button" data-action="fifty">
+          <svg class="ico"><use href="#i-sparkles"/></svg>
+          <span>ตัด 2 ตัวเลือก</span><em><svg class="ico"><use href="#i-coin"/></svg> 5</em>
+        </button>
+        <button class="helper" type="button" data-action="extra-time">
+          <svg class="ico"><use href="#i-clock"/></svg>
+          <span>เพิ่มเวลา 10 วิ</span><em><svg class="ico"><use href="#i-coin"/></svg> 8</em>
+        </button>
+      </div>
+      <div class="quiz-feedback" id="quiz-feedback" hidden aria-live="polite" aria-atomic="true">
+        <div class="fb-head" id="fb-head"><span class="fb-icon"></span><b id="fb-title"></b></div>
+        <p id="fb-why"></p>
+        <button class="btn btn-primary" type="button" id="quiz-next">ข้อถัดไป <svg class="ico"><use href="#i-arrow-right"/></svg></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== หยุดพัก ===================== -->
+  <div class="modal" id="pause-modal" hidden>
+    <div class="modal-backdrop"></div>
+    <div class="modal-card pause-card" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <h2 id="pause-title">หยุดพัก</h2>
+      <p class="muted">เวลาและพลังชีวิตถูกหยุดไว้ชั่วคราว</p>
+      <div class="pause-stats" id="pause-stats"></div>
+      <div class="pause-actions">
+        <button class="btn btn-primary" type="button" data-action="resume"><svg class="ico"><use href="#i-play"/></svg> เล่นต่อ</button>
+        <button class="btn btn-soft" type="button" data-action="restart-level"><svg class="ico"><use href="#i-refresh"/></svg> เริ่มด่านใหม่</button>
+        <button class="btn btn-ghost" type="button" data-action="quit-level"><svg class="ico"><use href="#i-map"/></svg> กลับแผนที่</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== ยืนยัน ===================== -->
+  <div class="modal" id="confirm-modal" hidden>
+    <div class="modal-backdrop"></div>
+    <div class="modal-card confirm-card" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+      <h2 id="confirm-title">ยืนยัน</h2>
+      <p id="confirm-text" class="muted"></p>
+      <div class="confirm-actions">
+        <button class="btn btn-ghost" type="button" data-action="confirm-no">ยกเลิก</button>
+        <button class="btn btn-danger" type="button" data-action="confirm-yes">ยืนยัน</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toasts" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript">เกมนี้ต้องใช้ JavaScript กรุณาเปิด JavaScript ในเบราว์เซอร์แล้วโหลดหน้าใหม่</div>
+  </noscript>
+
+  <script src="questions.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/minigames.js"></script>
+  <script src="js/certificate.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
